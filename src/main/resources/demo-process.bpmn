@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  id="Definitions_DemoProcess"
+                  targetNamespace="http://camunda.io/schema/bpmn">
+  <bpmn:process id="demo-process" name="Demo Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_Demo" name="Start">
+      <bpmn:outgoing>Flow_Start_To_Worker</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_DemoWorker" name="Run demo worker">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="demo-task" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_To_Worker</bpmn:incoming>
+      <bpmn:outgoing>Flow_Worker_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Demo" name="Done">
+      <bpmn:incoming>Flow_Worker_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_To_Worker" sourceRef="StartEvent_Demo" targetRef="Activity_DemoWorker" />
+    <bpmn:sequenceFlow id="Flow_Worker_To_End" sourceRef="Activity_DemoWorker" targetRef="EndEvent_Demo" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_DemoProcess">
+    <bpmndi:BPMNPlane id="BPMNPlane_DemoProcess" bpmnElement="demo-process">
+      <bpmndi:BPMNShape id="StartEvent_Demo_di" bpmnElement="StartEvent_Demo">
+        <dc:Bounds x="160" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_DemoWorker_di" bpmnElement="Activity_DemoWorker">
+        <dc:Bounds x="260" y="80" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Demo_di" bpmnElement="EndEvent_Demo">
+        <dc:Bounds x="462" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_To_Worker_di" bpmnElement="Flow_Start_To_Worker">
+        <di:waypoint x="196" y="120" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Worker_To_End_di" bpmnElement="Flow_Worker_To_End">
+        <di:waypoint x="400" y="120" />
+        <di:waypoint x="462" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

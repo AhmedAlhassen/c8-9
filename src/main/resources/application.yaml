@@ -1,0 +1,18 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+camunda:
+  client:
+    mode: self-managed
+    auth:
+      method: oidc
+      issuer-url: ${CAMUNDA_OIDC_ISSUER_URL:http://localhost:18080/auth/realms/camunda-platform}
+      client-id: ${CAMUNDA_CLIENT_ID:}
+      client-secret: ${CAMUNDA_CLIENT_SECRET:}
+      audience: ${CAMUNDA_OIDC_AUDIENCE:orchestration-api}
+    grpc-address: ${CAMUNDA_GRPC_ADDRESS:http://localhost:26500}
+    rest-address: ${CAMUNDA_REST_ADDRESS:http://localhost:8080}
+    prefer-rest-over-grpc: false
+    worker:
+      defaults:
+        name: demo-worker
